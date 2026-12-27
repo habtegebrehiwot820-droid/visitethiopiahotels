@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Ethiopia — The Land of Origins | Hotels, Resorts, Lodges &amp; Dining</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-dark: #091a2b;
+      --primary-mid: #1c446b;
+      --accent: #c97b2c;
+      --accent-hover: #ad651d;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5a6778;
+      --border: #dce2ea;
+      --badge: #0f766e;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .top-bar {
+      background: var(--primary-dark);
+      color: #dbe6f1;
+      font-size: 0.84rem;
+      padding: 0.45rem 1.25rem;
+    }
+
+    .top-bar-inner,
+    .nav-inner,
+    .hero-inner,
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .top-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .top-select option {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .nav-inner {
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .brand-text small {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.35rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .hero {
+      background: linear-gradient(125deg, var(--primary) 0%, var(--primary-mid) 100%);
+      color: #fff;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f3b875;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      max-width: 740px;
+      line-height: 1.15;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #d6e3ef;
+      margin-bottom: 1.65rem;
+      font-size: 1.02rem;
+    }
+
+    .search-shell {
+      background: var(--card);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 1.15rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    .widget-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    .hero-search-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1.1fr 1.2fr auto;
+      gap: 0.65rem;
+      align-items: end;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.78rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.68rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .trust-bar {
+      max-width: 1220px;
+      margin: -1.75rem auto 2rem;
+      padding: 0 1.25rem;
+    }
+
+    .trust-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    .trust-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e8eef5;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .main-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      position: sticky;
+      top: 76px;
+    }
+
+    .sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .filter-block {
+      margin-bottom: 1.15rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .filter-block h4 {
+      font-size: 0.88rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .filter-block select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .price-readout {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.42rem;
+      cursor: pointer;
+    }
+
+    .results-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .results-top h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .results-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .city-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .city-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.36rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .city-pill.active,
+    .city-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cards-stack {
+      display: grid;
+      gap: 1.05rem;
+    }
+
+    .hotel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      display: grid;
+      grid-template-columns: 195px 1fr 200px;
+      gap: 1.1rem;
+      align-items: stretch;
+    }
+
+    .hotel-visual {
+      border-radius: 10px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      min-height: 140px;
+      background: linear-gradient(145deg, var(--primary) 0%, #2a5d8a 100%);
+    }
+
+    .hotel-visual.lodge {
+      background: linear-gradient(145deg, #2f4f4f 0%, #4b7970 100%);
+    }
+
+    .hotel-visual.resort {
+      background: linear-gradient(145deg, #1b4d5c 0%, #2f7c8f 100%);
+    }
+
+    .hotel-visual.restaurant {
+      background: linear-gradient(145deg, #7c3f1d 0%, #b46534 100%);
+    }
+
+    .badge-value {
+      background: rgba(0, 0, 0, 0.32);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      align-self: flex-start;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hotel-body h3 {
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-bottom: 0.15rem;
+    }
+
+    .stars-line {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .loc-line {
+      font-size: 0.83rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.38rem;
+    }
+
+    .hotel-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      background: #f0f4f8;
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .hotel-cta {
+      border-left: 1px solid var(--border);
+      padding-left: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      justify-content: flex-end;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .rating-score {
+      background: var(--primary-dark);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.22rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .ota-mini {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin: 0.28rem 0;
+    }
+
+    .price-figure {
+      font-size: 1.48rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 26, 43, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-close {
+      background: #eef2f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: #d4e1ee;
+      padding: 2.5rem 1.25rem 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-panel {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .weather-card {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 0.75rem;
+      border-radius: 10px;
+    }
+
+    .weather-temp {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #f3b875;
+      margin: 0.2rem 0;
+    }
+
+    .copyright-box {
+      font-size: 0.84rem;
+      color: #a7bacd;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1rem;
+      text-align: center;
+    }
+
+    .chat-launcher {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.15rem;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      z-index: 200;
+    }
+
+    .chat-window {
+      position: fixed;
+      bottom: 78px;
+      right: 20px;
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.26);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 200;
+    }
+
+    .chat-window.open {
+      display: flex;
+    }
+
+    .chat-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-header small {
+      display: block;
+      font-size: 0.74rem;
+      color: #cfe0ee;
+    }
+
+    .chat-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .chat-messages {
+      padding: 0.85rem;
+      height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: #f5f7fa;
+      font-size: 0.86rem;
+    }
+
+    .msg {
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      max-width: 90%;
+    }
+
+    .msg.bot {
+      background: #fff;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .msg a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .chat-input-row {
+      display: flex;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      border: none;
+      padding: 0.75rem;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .chat-input-row button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-search-grid,
+      .main-wrap,
+      .hotel-card,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .hotel-cta {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 0.85rem;
+        text-align: left;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>Compare hotels, resorts, lodges &amp; dining across Ethiopia · Zero extra booking fees</span>
+      <div class="top-controls">
+        <select id="currencySelect" class="top-select" aria-label="Currency">
+          <option value="USD">USD ($)</option>
+          <option value="ETB">ETB (ብር)</option>
+        </select>
+        <select id="langSelect" class="top-select" aria-label="Interface Language">
+          <option value="en" selected>English (EN)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon">VE</span>
+        <span class="brand-text">
+          <strong>Visit Ethiopia</strong>
+          <small>The Land of Origins</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#hotels">Stays &amp; Dining</a>
+        <a href="#footer-info">Cities &amp; Weather</a>
+        <a href="#footer-info">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-kicker">COMFORT • CULTURE • HOSPITALITY</div>
+      <h1>Visit Ethiopia — The Land of Origins</h1>
+      <p>Discover and compare hotels, resorts, lodges, and restaurants across 20 major Ethiopian cities and tourist destinations — from Addis Ababa and Lalibela to Debre Birhan, Jimma, Kombolcha, Dessie, Woldia, Axum, Mekelle, Jigjiga, and Jinka.</p>
+
+      <div class="search-shell">
+        <div class="widget-meta">
+          <span>Nationwide Stay &amp; Dining Search</span>
+          <span>Instant USD &amp; ETB Comparison</span>
+        </div>
+        <form class="hero-search-grid" id="heroSearchForm">
+          <div class="field-group">
+            <label for="searchDest">Destination / Property</label>
+            <input id="searchDest" type="text" placeholder="Addis Ababa, Debre Birhan, Jimma, Axum, Mekelle, Jinka..." />
+          </div>
+          <div class="field-group">
+            <label for="checkIn">Check In</label>
+            <input id="checkIn" type="date" />
+          </div>
+          <div class="field-group">
+            <label for="checkOut">Check Out</label>
+            <input id="checkOut" type="date" />
+          </div>
+          <div class="field-group">
+            <label for="guestsSelect">Guests &amp; Rooms</label>
+            <select id="guestsSelect">
+              <option>2 Adults · 1 Room</option>
+              <option>1 Adult · 1 Room</option>
+              <option>Family (2 Adults, 2 Children)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Search →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-bar">
+    <div class="trust-card">
+      <div class="trust-item"><span class="trust-dot">✓</span><div><strong>Multi-Site Price Check</strong><div class="ota-mini">Compare Trip.com, Agoda &amp; more</div></div></div>
+      <div class="trust-item"><span class="trust-dot">★</span><div><strong>20 Major Destinations</strong><div class="ota-mini">80+ hotels, resorts, lodges &amp; dining</div></div></div>
+      <div class="trust-item"><span class="trust-dot">⇄</span><div><strong>USD &amp; ETB Ready</strong><div class="ota-mini">Instant currency conversion</div></div></div>
+      <div class="trust-item"><span class="trust-dot">AI</span><div><strong>Smart Travel Assistant</strong><div class="ota-mini">Search by city, budget, resort or food</div></div></div>
+    </div>
+  </section>
+
+  <main class="main-wrap" id="hotels">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <strong>Filters</strong>
+        <button type="button" class="clear-btn" id="clearFilters">Clear All</button>
+      </div>
+
+      <div class="filter-block">
+        <h4>Destination</h4>
+        <select id="cityFilter"></select>
+      </div>
+
+      <div class="filter-block">
+        <h4>Property Type</h4>
+        <select id="typeFilter">
+          <option value="all">All Types</option>
+          <option value="Hotel">Hotel</option>
+          <option value="Resort">Resort</option>
+          <option value="Lodge">Lodge</option>
+          <option value="Restaurant">Restaurant</option>
+        </select>
+      </div>
+
+      <div class="filter-block">
+        <h4>Max Price (per night / avg. meal)</h4>
+        <div class="price-readout">
+          <span id="priceMinLabel">$10</span>
+          <span id="priceMaxLabel">$250+</span>
+        </div>
+        <input id="priceRange" type="range" min="10" max="250" step="5" value="250" />
+      </div>
+
+      <div class="filter-block">
+        <h4>Minimum Star Rating</h4>
+        <label class="check-row"><input type="radio" name="starFilter" value="0" checked /> All Ratings</label>
+        <label class="check-row"><input type="radio" name="starFilter" value="5" /> ★★★★★ (5 Stars)</label>
+        <label class="check-row"><input type="radio" name="starFilter" value="4" /> ★★★★ (4+ Stars)</label>
+        <label class="check-row"><input type="radio" name="starFilter" value="3" /> ★★★ (3+ Stars)</label>
+      </div>
+
+      <div class="filter-block">
+        <h4>Key Amenities</h4>
+        <label class="check-row"><input type="checkbox" class="perk-check" value="Free Breakfast" /> Free Breakfast</label>
+        <label class="check-row"><input type="checkbox" class="perk-check" value="Airport Shuttle" /> Airport Shuttle</label>
+        <label class="check-row"><input type="checkbox" class="perk-check" value="Free Cancellation" /> Free Cancellation</label>
+        <label class="check-row"><input type="checkbox" class="perk-check" value="Spa & Pool" /> Spa &amp; Pool</label>
+        <label class="check-row"><input type="checkbox" class="perk-check" value="Traditional Dining" /> Traditional Dining</label>
+      </div>
+    </aside>
+
+    <section>
+      <div class="results-top">
+        <h2 id="resultsCount">Loading...</h2>
+        <select id="sortSelect" class="top-select" style="color:var(--text);background:#fff;border-color:var(--border);">
+          <option value="recommended">Sort: Recommended</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+      <p class="results-sub">Browse hotels, resorts, lodges, and restaurants across 20 destinations in Ethiopia.</p>
+
+      <div class="city-strip" id="cityStrip"></div>
+      <div class="cards-stack" id="hotelsContainer"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <div id="modalArea" class="loc-line"></div>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close details">×</button>
+      </div>
+      <div id="modalStars" class="stars-line"></div>
+      <p id="modalDesc" class="hotel-desc"></p>
+      <div id="modalPerks" class="tags-wrap"></div>
+      <div class="modal-links">
+        <a id="modalTripLink" class="btn-primary" href="#" target="_blank" rel="noopener sponsored">Trip.com →</a>
+        <a id="modalAgodaLink" class="btn-accent" href="#" target="_blank" rel="noopener sponsored">Agoda →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer-info">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-panel">
+          <strong>Visit Ethiopia — The Land of Origins</strong>
+          <p style="margin-top:0.5rem;font-size:0.88rem;color:#c3d4cd;">Independent accommodation and dining comparison directory connecting international and domestic travelers with hotels, resorts, lodges, and restaurants across Ethiopia.</p>
+          <p style="margin-top:0.65rem;font-size:0.8rem;color:#9eb5ac;">Note: ETB prices are indicative conversions; final checkout currency depends on the selected booking partner.</p>
+        </div>
+        <div class="footer-panel">
+          <strong>Ethiopia Destination Weather Snapshot</strong>
+          <div class="weather-grid">
+            <div class="weather-card"><strong>Addis Ababa</strong><div class="weather-temp">23°C</div><small>Clear sky</small></div>
+            <div class="weather-card"><strong>Debre Birhan</strong><div class="weather-temp">18°C</div><small>Cool highlands</small></div>
+            <div class="weather-card"><strong>Wolaita Sodo</strong><div class="weather-temp">25°C</div><small>Mild &amp; sunny</small></div>
+            <div class="weather-card"><strong>Mekelle</strong><div class="weather-temp">26°C</div><small>Warm &amp; clear</small></div>
+            <div class="weather-card"><strong>Jinka</strong><div class="weather-temp">28°C</div><small>Partly sunny</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="copyright-box">© 2026 Visit Ethiopia Hotels. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <button type="button" class="chat-launcher" id="chatToggle">💬 AI Travel Assistant</button>
+
+  <div class="chat-window" id="chatWindow" aria-live="polite">
+    <div class="chat-header">
+      <div>
+        <strong>Visit Ethiopia AI Assistant</strong>
+        <small>Ask by city, budget, resort, lodge, or restaurant</small>
+      </div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Welcome to <strong>Visit Ethiopia — The Land of Origins</strong>! Try asking:<br>• "Hotels in Debre Birhan"<br>• "Cheap stays in Jimma"<br>• "Resorts in Hawassa or Arba Minch"<br>• "Best restaurants in Addis Ababa"<br>• "Lodges in Jinka"</div>
+    </div>
+    <form class="chat-input-row" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Ask about a city, budget, resort, or restaurant..." required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const PARTNER_ID = "830898";
+    const USD_TO_ETB = 135;
+    let currentCurrency = "USD";
+    let activeCity = "all";
+
+    const cities = [
+      "Addis Ababa", "Debre Birhan", "Wolaita Sodo", "Hawassa", "Arba Minch",
+      "Bahir Dar", "Lalibela", "Gondar", "Axum", "Mekelle",
+      "Jimma", "Kombolcha", "Dessie", "Woldia", "Jigjiga",
+      "Jinka", "Bishoftu", "Adama", "Dire Dawa", "Harar"
+    ];
+
+    const hotelsData = [
+      { name: "Ethiopian Skylight Hotel", city: "Addis Ababa", type: "Hotel", area: "Bole International Airport", stars: 5, rating: "4.6", reviews: "2.4k reviews", priceUsd: 165, otaCompare: "Trip.com $165 · Agoda $178", desc: "Flagship 5-star airport hotel near Bole with shuttle, pool, and dining.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation", "Spa & Pool"] },
+      { name: "Best Western Premier Dynasty", city: "Addis Ababa", type: "Hotel", area: "Bole Sub-City", stars: 4, rating: "4.6", reviews: "1.2k reviews", priceUsd: 120, otaCompare: "Agoda $120 · Trip.com $126", desc: "Modern 4-star hotel in Bole with rooftop dining and airport transfers.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Jupiter International Hotel - Bole", city: "Addis Ababa", type: "Hotel", area: "Bole District", stars: 4, rating: "4.5", reviews: "980 reviews", priceUsd: 75, otaCompare: "Trip.com $75 · Agoda $81", desc: "Central Bole stay near embassies with free airport shuttle.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Sheraton Addis, a Luxury Collection", city: "Addis Ababa", type: "Resort", area: "Taitu Street, Central Addis", stars: 5, rating: "4.8", reviews: "1.9k reviews", priceUsd: 240, otaCompare: "Trip.com $240 · Agoda $252", desc: "Iconic luxury urban resort with heated pool, spa, and lush gardens.", perks: ["Free Breakfast", "Spa & Pool", "Airport Shuttle"] },
+      { name: "Yod Abyssinia Traditional Restaurant", city: "Addis Ababa", type: "Restaurant", area: "Bole Medhanialem", stars: 4, rating: "4.5", reviews: "1.6k reviews", priceUsd: 22, otaCompare: "Avg. dinner $22", desc: "Famous cultural dining experience with Ethiopian dishes and live music.", perks: ["Traditional Dining", "Free Cancellation"] },
+
+      { name: "Eva Hotel Debre Birhan", city: "Debre Birhan", type: "Hotel", area: "Main Highway, Debre Birhan", stars: 4, rating: "4.3", reviews: "180 reviews", priceUsd: 45, otaCompare: "Trip.com $45 · Agoda $52", desc: "Popular modern hotel on the main road with spacious rooms and dining.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Getva Hotel Debre Birhan", city: "Debre Birhan", type: "Hotel", area: "Atse Zerayakob District", stars: 3, rating: "4.1", reviews: "145 reviews", priceUsd: 38, otaCompare: "Trip.com $38 · Agoda $44", desc: "Comfortable highland hotel convenient for business and university visits.", perks: ["Free Breakfast", "Traditional Dining"] },
+      { name: "Lega Lodge & Resort", city: "Debre Birhan", type: "Lodge", area: "Debre Birhan Outskirts", stars: 3, rating: "4.2", reviews: "92 reviews", priceUsd: 42, otaCompare: "Local rate $42", desc: "Peaceful green retreat ideal for weekend relaxation and cool highland air.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Sheba Highland Restaurant", city: "Debre Birhan", type: "Restaurant", area: "City Center, Debre Birhan", stars: 4, rating: "4.4", reviews: "210 reviews", priceUsd: 12, otaCompare: "Avg. meal $12", desc: "Well-loved local restaurant serving fresh Ethiopian cuisine and coffee.", perks: ["Traditional Dining"] },
+
+      { name: "Haile Hotel Wolaita", city: "Wolaita Sodo", type: "Hotel", area: "Wolaita Sodo, Southern Ethiopia", stars: 4, rating: "4.6", reviews: "300 reviews", priceUsd: 58, otaCompare: "Trip.com $58 · Agoda $69", desc: "Premier 4-star hotel in Wolaita Sodo with spa wellness and conference halls.", perks: ["Free Breakfast", "Free Cancellation", "Spa & Pool"] },
+      { name: "LEWI RESORT Wolayita Sodo", city: "Wolaita Sodo", type: "Resort", area: "Soddo Town", stars: 4, rating: "4.1", reviews: "154 reviews", priceUsd: 70, otaCompare: "Agoda $70 · Trip.com $72", desc: "Garden resort in Wolaita Sodo with dining and flexible free cancellation.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Sodo Paradise Hotel", city: "Wolaita Sodo", type: "Hotel", area: "Central Sodo", stars: 3, rating: "4.0", reviews: "110 reviews", priceUsd: 35, otaCompare: "Trip.com $35 · Agoda $40", desc: "Accessible central hotel for business travelers and campus visitors.", perks: ["Free Breakfast"] },
+      { name: "Abaya Terrace Traditional Dining", city: "Wolaita Sodo", type: "Restaurant", area: "Main Road, Wolaita Sodo", stars: 4, rating: "4.3", reviews: "140 reviews", priceUsd: 11, otaCompare: "Avg. meal $11", desc: "Popular dining spot known for regional Wolaita dishes and warm service.", perks: ["Traditional Dining"] },
+
+      { name: "Haile Resort Hawassa", city: "Hawassa", type: "Resort", area: "Shores of Lake Hawassa", stars: 4, rating: "4.5", reviews: "1.1k reviews", priceUsd: 118, otaCompare: "Agoda $118 · Trip.com $128", desc: "Lakefront resort on Lake Hawassa with pool, spa, and lakeside terraces.", perks: ["Free Breakfast", "Free Cancellation", "Spa & Pool"] },
+      { name: "Lewi Resort & Spa Hawassa", city: "Hawassa", type: "Resort", area: "Lake Hawassa Boulevard", stars: 4, rating: "4.3", reviews: "420 reviews", priceUsd: 82, otaCompare: "Trip.com $82 · Agoda $89", desc: "Relaxing lakeside resort with lush gardens and family dining.", perks: ["Free Breakfast", "Spa & Pool", "Free Cancellation"] },
+      { name: "Central Hawassa Hotel", city: "Hawassa", type: "Hotel", area: "Piazza, Hawassa", stars: 4, rating: "4.2", reviews: "310 reviews", priceUsd: 60, otaCompare: "Trip.com $60 · Agoda $66", desc: "Business-friendly hotel close to the main square and lakefront.", perks: ["Free Breakfast", "Airport Shuttle"] },
+      { name: "Amora Gedel Fish Market Dining", city: "Hawassa", type: "Restaurant", area: "Lake Hawassa Shore", stars: 4, rating: "4.5", reviews: "520 reviews", priceUsd: 10, otaCompare: "Avg. meal $10", desc: "Famous open-air lakeside spot for fresh fried tilapia and fish soup.", perks: ["Traditional Dining"] },
+
+      { name: "Paradise Lodge Arba Minch", city: "Arba Minch", type: "Lodge", area: "Overlooking Nechisar National Park", stars: 4, rating: "4.4", reviews: "640 reviews", priceUsd: 110, otaCompare: "Trip.com $110 · Agoda $119", desc: "Hilltop lodge overlooking Lake Abaya and Lake Chamo.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Haile Resort Arba Minch", city: "Arba Minch", type: "Resort", area: "Arba Minch Highlands", stars: 4, rating: "4.5", reviews: "390 reviews", priceUsd: 98, otaCompare: "Agoda $98 · Trip.com $104", desc: "Modern resort with sweeping Rift Valley lake views and pool.", perks: ["Free Breakfast", "Spa & Pool", "Airport Shuttle"] },
+      { name: "Emerald Resort Arba Minch", city: "Arba Minch", type: "Resort", area: "Lake Chamo Viewpoint", stars: 4, rating: "4.3", reviews: "210 reviews", priceUsd: 84, otaCompare: "Trip.com $84 · Agoda $91", desc: "Scenic resort with tranquil bungalows and tropical gardens.", perks: ["Free Breakfast", "Spa & Pool"] },
+      { name: "Nechisar View Restaurant", city: "Arba Minch", type: "Restaurant", area: "Secha, Arba Minch", stars: 4, rating: "4.2", reviews: "190 reviews", priceUsd: 12, otaCompare: "Avg. meal $12", desc: "Panoramic terrace restaurant serving fresh fish and Ethiopian platters.", perks: ["Traditional Dining"] },
+
+      { name: "Kuriftu Resort & Spa Bahir Dar", city: "Bahir Dar", type: "Resort", area: "Lake Tana Waterfront", stars: 5, rating: "4.7", reviews: "820 reviews", priceUsd: 155, otaCompare: "Trip.com $155 · Agoda $168", desc: "Luxury lakeside suites on Lake Tana with infinity pool and spa.", perks: ["Free Breakfast", "Airport Shuttle", "Spa & Pool"] },
+      { name: "Jacaranda Hotel Bahir Dar", city: "Bahir Dar", type: "Hotel", area: "Central Bahir Dar", stars: 3, rating: "4.2", reviews: "280 reviews", priceUsd: 54, otaCompare: "Trip.com $54 · Agoda $60", desc: "Comfortable downtown stay near Lake Tana boat tours.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Abay Minch Lodge", city: "Bahir Dar", type: "Lodge", area: "Near Blue Nile Outlet", stars: 4, rating: "4.4", reviews: "240 reviews", priceUsd: 78, otaCompare: "Agoda $78 · Trip.com $85", desc: "Lush garden lodge tucked away in quiet palm-lined grounds.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Tana Lakefront Restaurant", city: "Bahir Dar", type: "Restaurant", area: "Lake Tana Promenade", stars: 4, rating: "4.4", reviews: "320 reviews", priceUsd: 13, otaCompare: "Avg. meal $13", desc: "Open-air lakeside dining serving grilled Nile perch and coffee.", perks: ["Traditional Dining"] },
+
+      { name: "Maribela Hotel Lalibela", city: "Lalibela", type: "Hotel", area: "Lalibela Historic Highlands", stars: 4, rating: "4.6", reviews: "510 reviews", priceUsd: 95, otaCompare: "Agoda $95 · Trip.com $102", desc: "Boutique cliffside hotel near the rock-hewn churches.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Mezena Resort & Spa Lalibela", city: "Lalibela", type: "Resort", area: "Lalibela Valley View", stars: 4, rating: "4.5", reviews: "310 reviews", priceUsd: 112, otaCompare: "Trip.com $112 · Agoda $120", desc: "Serene mountain resort with spa and outdoor swimming pool.", perks: ["Free Breakfast", "Airport Shuttle", "Spa & Pool"] },
+      { name: "Sora Lodge Lalibela", city: "Lalibela", type: "Lodge", area: "Overlooking Lasta Mountains", stars: 4, rating: "4.6", reviews: "220 reviews", priceUsd: 89, otaCompare: "Trip.com $89 · Agoda $96", desc: "Charming stone lodge with dramatic valley sunrise views.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Ben Abeba Restaurant", city: "Lalibela", type: "Restaurant", area: "Lalibela Ridge", stars: 5, rating: "4.8", reviews: "890 reviews", priceUsd: 16, otaCompare: "Avg. meal $16", desc: "Iconic architectural hilltop restaurant with sweeping views.", perks: ["Traditional Dining"] },
+
+      { name: "Goha Hotel Gondar", city: "Gondar", type: "Hotel", area: "Hilltop Overlooking Royal Enclosure", stars: 4, rating: "4.4", reviews: "490 reviews", priceUsd: 88, otaCompare: "Trip.com $88 · Agoda $94", desc: "Panoramic hilltop hotel in Gondar with terrace views.", perks: ["Free Breakfast", "Airport Shuttle", "Spa & Pool"] },
+      { name: "Haile Resort Gondar", city: "Gondar", type: "Resort", area: "Gondar City Center", stars: 4, rating: "4.5", reviews: "270 reviews", priceUsd: 78, otaCompare: "Trip.com $78 · Agoda $85", desc: "Contemporary hotel close to Fasil Ghebbi castles.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Mayleko Lodge Gondar", city: "Gondar", type: "Lodge", area: "Outskirts of Gondar", stars: 4, rating: "4.3", reviews: "185 reviews", priceUsd: 92, otaCompare: "Trip.com $92 · Agoda $99", desc: "Quiet garden lodge featuring traditional architecture and pool.", perks: ["Free Breakfast", "Spa & Pool"] },
+      { name: "Four Sisters Restaurant", city: "Gondar", type: "Restaurant", area: "Near Fasil Ghebbi", stars: 5, rating: "4.7", reviews: "610 reviews", priceUsd: 15, otaCompare: "Avg. meal $15", desc: "Renowned cultural restaurant offering tasting platters and tej.", perks: ["Traditional Dining"] },
+
+      { name: "Sabean International Hotel", city: "Axum", type: "Hotel", area: "Central Axum", stars: 4, rating: "4.4", reviews: "260 reviews", priceUsd: 68, otaCompare: "Trip.com $68 · Agoda $74", desc: "Well-situated hotel near the Obelisk Park and museums.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Yeha Hotel Axum", city: "Axum", type: "Hotel", area: "Hilltop near Stelae Field", stars: 4, rating: "4.3", reviews: "190 reviews", priceUsd: 62, otaCompare: "Trip.com $62 · Agoda $69", desc: "Historic-area hotel offering panoramic views of Axum.", perks: ["Free Breakfast", "Traditional Dining"] },
+      { name: "Atrons Hotel Axum", city: "Axum", type: "Hotel", area: "Axum Boulevard", stars: 3, rating: "4.1", reviews: "130 reviews", priceUsd: 44, otaCompare: "Trip.com $44 · Agoda $49", desc: "Friendly mid-range stay convenient for heritage tours.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Abyssinia Heritage Restaurant", city: "Axum", type: "Restaurant", area: "Near Tsion Maryam", stars: 4, rating: "4.4", reviews: "175 reviews", priceUsd: 12, otaCompare: "Avg. meal $12", desc: "Authentic Tigray and Ethiopian dishes in a warm setting.", perks: ["Traditional Dining"] },
+
+      { name: "Planet Hotel Mekelle", city: "Mekelle", type: "Hotel", area: "Central Mekelle", stars: 5, rating: "4.5", reviews: "340 reviews", priceUsd: 92, otaCompare: "Trip.com $92 · Agoda $101", desc: "Upscale business hotel with modern suites, gym, and shuttle.", perks: ["Free Breakfast", "Airport Shuttle", "Spa & Pool"] },
+      { name: "Romanat Hotel Mekelle", city: "Mekelle", type: "Hotel", area: "Romanat Square", stars: 4, rating: "4.3", reviews: "210 reviews", priceUsd: 58, otaCompare: "Trip.com $58 · Agoda $64", desc: "Central stay near restaurants, banks, and city attractions.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Atse Yohannes Hotel", city: "Mekelle", type: "Hotel", area: "Mekelle Heritage District", stars: 4, rating: "4.2", reviews: "175 reviews", priceUsd: 52, otaCompare: "Trip.com $52 · Agoda $57", desc: "Comfortable hotel close to the Emperor Yohannes IV Palace.", perks: ["Free Breakfast", "Airport Shuttle"] },
+      { name: "Geha Traditional Restaurant", city: "Mekelle", type: "Restaurant", area: "Adi Haki, Mekelle", stars: 4, rating: "4.5", reviews: "260 reviews", priceUsd: 11, otaCompare: "Avg. meal $11", desc: "Famous local restaurant serving classic northern Ethiopian cuisine.", perks: ["Traditional Dining"] },
+
+      { name: "Central Jimma Hotel", city: "Jimma", type: "Hotel", area: "Central Jimma", stars: 4, rating: "4.3", reviews: "230 reviews", priceUsd: 55, otaCompare: "Trip.com $55 · Agoda $62", desc: "Well-rated city hotel with comfortable rooms and restaurant.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Awetu Grand Hotel Jimma", city: "Jimma", type: "Hotel", area: "Near Awetu River", stars: 4, rating: "4.2", reviews: "160 reviews", priceUsd: 49, otaCompare: "Trip.com $49 · Agoda $54", desc: "Modern hotel close to Jimma commercial center and coffee hubs.", perks: ["Free Breakfast", "Airport Shuttle"] },
+      { name: "Honeyland Hotel Jimma", city: "Jimma", type: "Hotel", area: "Kochi, Jimma", stars: 3, rating: "4.0", reviews: "120 reviews", priceUsd: 36, otaCompare: "Trip.com $36 · Agoda $41", desc: "Affordable stay popular with travelers visiting Aba Jifar Palace.", perks: ["Free Breakfast"] },
+      { name: "Kaffa Origin Coffee & Dining", city: "Jimma", type: "Restaurant", area: "Bosa Kito, Jimma", stars: 4, rating: "4.5", reviews: "195 reviews", priceUsd: 10, otaCompare: "Avg. meal $10", desc: "Local favorite offering traditional meals and fresh Jimma coffee.", perks: ["Traditional Dining"] },
+
+      { name: "Sunny Side Hotel Kombolcha", city: "Kombolcha", type: "Hotel", area: "Main Highway, Kombolcha", stars: 4, rating: "4.3", reviews: "190 reviews", priceUsd: 52, otaCompare: "Trip.com $52 · Agoda $58", desc: "Leading business and transit hotel with spacious rooms and hall.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Abay Hotel Kombolcha", city: "Kombolcha", type: "Hotel", area: "Central Kombolcha", stars: 3, rating: "4.1", reviews: "135 reviews", priceUsd: 38, otaCompare: "Trip.com $38 · Agoda $43", desc: "Clean and convenient stay along the Addis-Dessie corridor.", perks: ["Free Breakfast"] },
+      { name: "Kombolcha Industrial Lodge", city: "Kombolcha", type: "Lodge", area: "Near Airport Road", stars: 3, rating: "4.0", reviews: "88 reviews", priceUsd: 35, otaCompare: "Local rate $35", desc: "Quiet garden lodge suited for short business and family stays.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Wollo Kitfo & Grill", city: "Kombolcha", type: "Restaurant", area: "Downtown Kombolcha", stars: 4, rating: "4.3", reviews: "145 reviews", priceUsd: 10, otaCompare: "Avg. meal $10", desc: "Popular regional eatery serving hearty Ethiopian grilled dishes.", perks: ["Traditional Dining"] },
+
+      { name: "Golden Gate Hotel Dessie", city: "Dessie", type: "Hotel", area: "Piazza, Dessie", stars: 4, rating: "4.3", reviews: "210 reviews", priceUsd: 54, otaCompare: "Trip.com $54 · Agoda $60", desc: "Comfortable multi-story hotel in central Dessie with city views.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Melos Hotel Dessie", city: "Dessie", type: "Hotel", area: "Buanbua Wuha, Dessie", stars: 3, rating: "4.1", reviews: "140 reviews", priceUsd: 40, otaCompare: "Trip.com $40 · Agoda $45", desc: "Clean modern hotel with easy access to main transport routes.", perks: ["Free Breakfast"] },
+      { name: "Tossa View Lodge", city: "Dessie", type: "Lodge", area: "Tossa Hillside, Dessie", stars: 3, rating: "4.2", reviews: "95 reviews", priceUsd: 42, otaCompare: "Local rate $42", desc: "Scenic hilltop lodge overlooking Dessie and the Wollo mountains.", perks: ["Free Breakfast", "Traditional Dining"] },
+      { name: "Ambassel Traditional Restaurant", city: "Dessie", type: "Restaurant", area: "Central Dessie", stars: 4, rating: "4.4", reviews: "175 reviews", priceUsd: 11, otaCompare: "Avg. meal $11", desc: "Beloved Wollo dining spot known for traditional platters and coffee.", perks: ["Traditional Dining"] },
+
+      { name: "Lal Hotel & Spa Woldia", city: "Woldia", type: "Resort", area: "Central Woldia", stars: 4, rating: "4.4", reviews: "225 reviews", priceUsd: 62, otaCompare: "Trip.com $62 · Agoda $69", desc: "Premier hotel and spa in Woldia with wellness center and dining.", perks: ["Free Breakfast", "Spa & Pool", "Free Cancellation"] },
+      { name: "Yezelalem Hotel Woldia", city: "Woldia", type: "Hotel", area: "Main Square, Woldia", stars: 3, rating: "4.1", reviews: "118 reviews", priceUsd: 38, otaCompare: "Trip.com $38 · Agoda $43", desc: "Central stay convenient for travelers heading to Lalibela.", perks: ["Free Breakfast"] },
+      { name: "Guna Highland Lodge", city: "Woldia", type: "Lodge", area: "Woldia Outskirts", stars: 3, rating: "4.0", reviews: "74 reviews", priceUsd: 34, otaCompare: "Local rate $34", desc: "Relaxed stopover lodge with peaceful courtyard and garden.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Raya Heritage Restaurant", city: "Woldia", type: "Restaurant", area: "Woldia Center", stars: 4, rating: "4.3", reviews: "130 reviews", priceUsd: 10, otaCompare: "Avg. meal $10", desc: "Lively restaurant offering authentic regional Ethiopian food.", perks: ["Traditional Dining"] },
+
+      { name: "Nogob Hotel Jigjiga", city: "Jigjiga", type: "Hotel", area: "Central Jigjiga", stars: 4, rating: "4.3", reviews: "195 reviews", priceUsd: 60, otaCompare: "Trip.com $60 · Agoda $67", desc: "Modern city hotel in the Somali Region capital with conference rooms.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Karamara Hotel Jigjiga", city: "Jigjiga", type: "Hotel", area: "Karamara District", stars: 4, rating: "4.2", reviews: "145 reviews", priceUsd: 52, otaCompare: "Trip.com $52 · Agoda $58", desc: "Spacious rooms and attentive hospitality near the city center.", perks: ["Free Breakfast", "Airport Shuttle"] },
+      { name: "Hargeisa Road Lodge", city: "Jigjiga", type: "Lodge", area: "East Jigjiga", stars: 3, rating: "4.0", reviews: "88 reviews", priceUsd: 39, otaCompare: "Local rate $39", desc: "Comfortable transit lodge with restaurant and secure parking.", perks: ["Free Breakfast"] },
+      { name: "Dhaqan Somali Restaurant", city: "Jigjiga", type: "Restaurant", area: "Downtown Jigjiga", stars: 4, rating: "4.5", reviews: "210 reviews", priceUsd: 11, otaCompare: "Avg. meal $11", desc: "Popular restaurant serving Somali and Ethiopian grilled specialties.", perks: ["Traditional Dining"] },
+
+      { name: "Eco-Omo Safari Lodge", city: "Jinka", type: "Lodge", area: "Near Omo Valley & Mago Road", stars: 4, rating: "4.5", reviews: "240 reviews", priceUsd: 95, otaCompare: "Trip.com $95 · Agoda $104", desc: "Eco-friendly safari lodge serving as a gateway to Omo Valley tours.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Jinka Resort", city: "Jinka", type: "Resort", area: "Hilltop Overlooking Jinka", stars: 4, rating: "4.3", reviews: "165 reviews", priceUsd: 78, otaCompare: "Trip.com $78 · Agoda $86", desc: "Bungalow resort set amid green gardens with spacious terrace.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Nasa Pension & Hotel", city: "Jinka", type: "Hotel", area: "Central Jinka", stars: 3, rating: "4.0", reviews: "110 reviews", priceUsd: 34, otaCompare: "Local rate $34", desc: "Budget-friendly base close to the South Omo Research Center.", perks: ["Free Breakfast"] },
+      { name: "Omo Terrace Restaurant", city: "Jinka", type: "Restaurant", area: "Jinka Main Road", stars: 4, rating: "4.3", reviews: "125 reviews", priceUsd: 10, otaCompare: "Avg. meal $10", desc: "Relaxed local dining spot popular with travelers and guides.", perks: ["Traditional Dining"] },
+
+      { name: "Kuriftu Resort & Spa Bishoftu", city: "Bishoftu", type: "Resort", area: "Lake Bishoftu", stars: 5, rating: "4.6", reviews: "1.5k reviews", priceUsd: 145, otaCompare: "Agoda $145 · Trip.com $152", desc: "Crater-lake getaway 45 minutes from Addis Ababa with spa and dining.", perks: ["Free Breakfast", "Free Cancellation", "Spa & Pool"] },
+      { name: "Liesak Resort Bishoftu", city: "Bishoftu", type: "Resort", area: "Lake Kuriftu Area", stars: 4, rating: "4.4", reviews: "410 reviews", priceUsd: 96, otaCompare: "Trip.com $96 · Agoda $104", desc: "Quiet lakeside resort with green gardens and outdoor pool.", perks: ["Free Breakfast", "Spa & Pool"] },
+      { name: "Babogaya Lakeview Lodge", city: "Bishoftu", type: "Lodge", area: "Lake Babogaya", stars: 4, rating: "4.5", reviews: "320 reviews", priceUsd: 88, otaCompare: "Trip.com $88 · Agoda $95", desc: "Scenic crater-lake lodge known for peaceful views and fresh air.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Pyramid Lakeside Restaurant", city: "Bishoftu", type: "Restaurant", area: "Lake Hora Shore", stars: 4, rating: "4.4", reviews: "290 reviews", priceUsd: 14, otaCompare: "Avg. meal $14", desc: "Weekend dining destination offering lakeside views and grilled fish.", perks: ["Traditional Dining"] },
+
+      { name: "Adama Ras & Conference Hotel", city: "Adama", type: "Hotel", area: "Central Adama (Nazret)", stars: 3, rating: "4.2", reviews: "310 reviews", priceUsd: 48, otaCompare: "Trip.com $48 · Agoda $53", desc: "Business and transit stay in Adama with garden courtyard.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Haile Resort Adama", city: "Adama", type: "Resort", area: "Adama Highway View", stars: 4, rating: "4.5", reviews: "390 reviews", priceUsd: 86, otaCompare: "Trip.com $86 · Agoda $92", desc: "Full-service resort with swimming pool, spa, and conference center.", perks: ["Free Breakfast", "Spa & Pool", "Free Cancellation"] },
+      { name: "Executive Hotel Adama", city: "Adama", type: "Hotel", area: "Downtown Adama", stars: 4, rating: "4.2", reviews: "205 reviews", priceUsd: 54, otaCompare: "Trip.com $54 · Agoda $60", desc: "Modern rooms and rooftop restaurant in the heart of Adama.", perks: ["Free Breakfast"] },
+      { name: "Rift Valley Dining Lounge", city: "Adama", type: "Restaurant", area: "Bole Road, Adama", stars: 4, rating: "4.3", reviews: "180 reviews", priceUsd: 11, otaCompare: "Avg. meal $11", desc: "Popular stopover restaurant serving Ethiopian and international dishes.", perks: ["Traditional Dining"] },
+
+      { name: "Samrat Hotel Dire Dawa", city: "Dire Dawa", type: "Hotel", area: "Central Dire Dawa", stars: 4, rating: "4.3", reviews: "215 reviews", priceUsd: 62, otaCompare: "Trip.com $62 · Agoda $68", desc: "Modern city hotel near the railway station and airport.", perks: ["Free Breakfast", "Airport Shuttle", "Free Cancellation"] },
+      { name: "Ras Hotel Dire Dawa", city: "Dire Dawa", type: "Hotel", area: "Kezira, Dire Dawa", stars: 3, rating: "4.0", reviews: "160 reviews", priceUsd: 40, otaCompare: "Trip.com $40 · Agoda $45", desc: "Classic palm-shaded hotel in the historic Kezira neighborhood.", perks: ["Free Breakfast"] },
+      { name: "MM Hotel Dire Dawa", city: "Dire Dawa", type: "Hotel", area: "Sabian District", stars: 4, rating: "4.2", reviews: "140 reviews", priceUsd: 56, otaCompare: "Trip.com $56 · Agoda $61", desc: "Contemporary business stay with spacious air-conditioned rooms.", perks: ["Free Breakfast", "Airport Shuttle"] },
+      { name: "Kezira Garden Restaurant", city: "Dire Dawa", type: "Restaurant", area: "Kezira, Dire Dawa", stars: 4, rating: "4.4", reviews: "230 reviews", priceUsd: 12, otaCompare: "Avg. meal $12", desc: "Open-air evening dining with spiced meats, juices, and coffee.", perks: ["Traditional Dining"] },
+
+      { name: "Winta Hotel Harar", city: "Harar", type: "Hotel", area: "Near Harar Jugol", stars: 3, rating: "4.2", reviews: "190 reviews", priceUsd: 45, otaCompare: "Trip.com $45 · Agoda $50", desc: "Well-located hotel close to the historic walled city of Harar.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Grand Gibril Hotel Harar", city: "Harar", type: "Hotel", area: "Central Harar", stars: 4, rating: "4.3", reviews: "155 reviews", priceUsd: 58, otaCompare: "Trip.com $58 · Agoda $64", desc: "Modern rooms and rooftop views over the eastern hills.", perks: ["Free Breakfast", "Free Cancellation"] },
+      { name: "Harar Heritage Lodge", city: "Harar", type: "Lodge", area: "Inside Harar Jugol", stars: 4, rating: "4.5", reviews: "140 reviews", priceUsd: 65, otaCompare: "Local rate $65", desc: "Traditional Harari guesthouse offering authentic cultural immersion.", perks: ["Free Breakfast", "Traditional Dining"] },
+      { name: "Hirut Traditional Restaurant", city: "Harar", type: "Restaurant", area: "Jugol Gate, Harar", stars: 4, rating: "4.4", reviews: "175 reviews", priceUsd: 10, otaCompare: "Avg. meal $10", desc: "Cozy restaurant known for Harari flavors and fresh spices.", perks: ["Traditional Dining"] }
+    ];
+
+    function getProviderLink(hotel, provider) {
+      const q = encodeURIComponent(`${hotel.name} ${hotel.city} Ethiopia`);
+      return provider === "agoda"
+        ? `https://www.agoda.com/search?text=${q}&cid=${PARTNER_ID}`
+        : `https://www.trip.com/hotels/list?keyword=${q}&marker=${PARTNER_ID}`;
+    }
+
+    function formatPrice(usd) {
+      return currentCurrency === "ETB"
+        ? `ETB ${Math.round(usd * USD_TO_ETB).toLocaleString()}`
+        : `$${usd}`;
+    }
+
+    function updatePriceLabel() {
+      const maxVal = Number(document.getElementById("priceRange").value);
+      document.getElementById("priceMinLabel").textContent = formatPrice(10);
+      document.getElementById("priceMaxLabel").textContent = maxVal >= 250 ? `${formatPrice(250)}+` : formatPrice(maxVal);
+    }
+
+    function initCityControls() {
+      const select = document.getElementById("cityFilter");
+      select.innerHTML = `<option value="all">All 20 Destinations</option>` + cities.map((c) => `<option value="${c}">${c}</option>`).join("");
+
+      const strip = document.getElementById("cityStrip");
+      strip.innerHTML = `<button type="button" class="city-pill active" data-city="all">All Ethiopia</button>` +
+        cities.map((c) => `<button type="button" class="city-pill" data-city="${c}">${c}</button>`).join("");
+    }
+
+    function renderHotels() {
+      const query = document.getElementById("searchDest").value.trim().toLowerCase();
+      const citySelect = document.getElementById("cityFilter").value;
+      const typeSelect = document.getElementById("typeFilter").value;
+      const maxPrice = Number(document.getElementById("priceRange").value);
+      const minStars = Number(document.querySelector('input[name="starFilter"]:checked').value);
+      const requiredPerks = [...document.querySelectorAll(".perk-check:checked")].map((c) => c.value);
+      const sortBy = document.getElementById("sortSelect").value;
+
+      let list = hotelsData.filter((h) => {
+        const matchesCity = (activeCity === "all" || h.city === activeCity) && (citySelect === "all" || h.city === citySelect);
+        const matchesType = typeSelect === "all" || h.type === typeSelect;
+        const matchesQuery = !query || `${h.name} ${h.city} ${h.type} ${h.area}`.toLowerCase().includes(query);
+        const matchesPrice = maxPrice >= 250 || h.priceUsd <= maxPrice;
+        const matchesStars = h.stars >= minStars;
+        const matchesPerks = requiredPerks.every((p) => h.perks.includes(p));
+        return matchesCity && matchesType && matchesQuery && matchesPrice && matchesStars && matchesPerks;
+      });
+
+      if (sortBy === "price-asc") list.sort((a, b) => a.priceUsd - b.priceUsd);
+      if (sortBy === "price-desc") list.sort((a, b) => b.priceUsd - a.priceUsd);
+      if (sortBy === "rating") list.sort((a, b) => Number(b.rating) - Number(a.rating));
+
+      document.getElementById("resultsCount").textContent = `${list.length} Places Found`;
+      const container = document.getElementById("hotelsContainer");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="hotel-card" style="grid-template-columns:1fr;"><p>No properties match your current filters. Try clicking "Clear All".</p></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((h) => {
+        const idx = hotelsData.indexOf(h);
+        const visualClass = h.type.toLowerCase();
+        const priceLabel = h.type === "Restaurant" ? "avg. meal" : "per night";
+        return `
+          <article class="hotel-card">
+            <div class="hotel-visual ${visualClass}">
+              <span class="badge-value">${h.type}</span>
+              <span style="font-size:0.86rem;font-weight:700;">${h.city}</span>
+            </div>
+            <div class="hotel-body">
+              <h3>${h.name}</h3>
+              <div class="stars-line">${"★".repeat(h.stars)}</div>
+              <div class="loc-line">${h.area}</div>
+              <p class="hotel-desc">${h.desc}</p>
+              <div class="tags-wrap">${h.perks.map((p) => `<span class="tag">${p}</span>`).join("")}</div>
+            </div>
+            <div class="hotel-cta">
+              <div>
+                <div class="rating-pill"><span>${h.reviews}</span><span class="rating-score">${h.rating}</span></div>
+                <div class="ota-mini">${h.otaCompare}</div>
+              </div>
+              <div>
+                <small style="display:block;color:var(--muted);">Starting from</small>
+                <div class="price-figure">${formatPrice(h.priceUsd)}</div>
+                <small style="display:block;color:var(--muted);">${priceLabel}</small>
+                <button type="button" class="btn-primary" style="margin-top:0.55rem;width:100%;" onclick="openHotelModal(${idx})">View Details</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function openHotelModal(idx) {
+      const h = hotelsData[idx];
+      document.getElementById("modalTitle").textContent = h.name;
+      document.getElementById("modalArea").textContent = `${h.type} · ${h.area}, ${h.city}`;
+      document.getElementById("modalStars").textContent = `${"★".repeat(h.stars)} · ${h.rating} (${h.reviews})`;
+      document.getElementById("modalDesc").textContent = h.desc;
+      document.getElementById("modalPerks").innerHTML = h.perks.map((p) => `<span class="tag">${p}</span>`).join("");
+      document.getElementById("modalTripLink").href = getProviderLink(h, "trip");
+      document.getElementById("modalAgodaLink").href = getProviderLink(h, "agoda");
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function appendChat(role, html) {
+      const box = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function answerAssistant(text) {
+      const t = text.toLowerCase();
+      const matchedCity = cities.find((c) => t.includes(c.toLowerCase()));
+      let pool = matchedCity ? hotelsData.filter((h) => h.city === matchedCity) : [...hotelsData];
+
+      let intentLabel = matchedCity ? `Top picks in <strong>${matchedCity}</strong>` : "Recommended across Ethiopia";
+
+      if (t.includes("restaurant") || t.includes("food") || t.includes("eat") || t.includes("dining")) {
+        pool = pool.filter((h) => h.type === "Restaurant");
+        intentLabel = matchedCity ? `Best dining in <strong>${matchedCity}</strong>` : "Popular restaurants in Ethiopia";
+      } else if (t.includes("resort")) {
+        pool = pool.filter((h) => h.type === "Resort");
+        intentLabel = matchedCity ? `Resorts in <strong>${matchedCity}</strong>` : "Top resorts across Ethiopia";
+      } else if (t.includes("lodge")) {
+        pool = pool.filter((h) => h.type === "Lodge");
+        intentLabel = matchedCity ? `Lodges in <strong>${matchedCity}</strong>` : "Scenic lodges across Ethiopia";
+      }
+
+      if (t.includes("cheap") || t.includes("budget") || t.includes("affordable") || t.includes("low")) {
+        pool.sort((a, b) => a.priceUsd - b.priceUsd);
+        intentLabel += " (budget-friendly)";
+      } else if (t.includes("luxury") || t.includes("5 star") || t.includes("best") || t.includes("top")) {
+        pool.sort((a, b) => Number(b.rating) - Number(a.rating) || b.stars - a.stars);
+        intentLabel += " (top rated)";
+      }
+
+      if (!pool.length) {
+        return 'I could not find that exact filter. Try asking for <strong>hotels in Debre Birhan</strong>, <strong>resorts in Hawassa</strong>, <strong>lodges in Jinka</strong>, or <strong>restaurants in Addis Ababa</strong>.';
+      }
+
+      const items = pool.slice(0, 4).map((h) =>
+        `<strong>${h.name}</strong> (${h.type}, ${h.city}) — ${formatPrice(h.priceUsd)}<br><a href="${getProviderLink(h, "trip")}" target="_blank" rel="noopener sponsored">Check Trip.com →</a>`
+      );
+      return `${intentLabel}:<br><br>${items.join("<br><br>")}`;
+    }
+
+    document.getElementById("currencySelect").addEventListener("change", (e) => {
+      currentCurrency = e.target.value;
+      updatePriceLabel();
+      renderHotels();
+    });
+
+    document.getElementById("cityStrip").addEventListener("click", (e) => {
+      const btn = e.target.closest(".city-pill");
+      if (!btn) return;
+      activeCity = btn.dataset.city;
+      document.getElementById("cityFilter").value = activeCity;
+      document.querySelectorAll(".city-pill").forEach((p) => p.classList.toggle("active", p === btn));
+      renderHotels();
+    });
+
+    ["searchDest", "cityFilter", "typeFilter", "priceRange", "sortSelect"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "cityFilter") {
+          activeCity = document.getElementById("cityFilter").value;
+          document.querySelectorAll(".city-pill").forEach((p) => p.classList.toggle("active", p.dataset.city === activeCity));
+        }
+        if (id === "priceRange") updatePriceLabel();
+        renderHotels();
+      });
+    });
+
+    document.querySelectorAll('input[name="starFilter"], .perk-check').forEach((el) => el.addEventListener("change", renderHotels));
+
+    document.getElementById("clearFilters").addEventListener("click", () => {
+      activeCity = "all";
+      document.getElementById("searchDest").value = "";
+      document.getElementById("cityFilter").value = "all";
+      document.getElementById("typeFilter").value = "all";
+      document.getElementById("priceRange").value = 250;
+      document.querySelector('input[name="starFilter"][value="0"]').checked = true;
+      document.querySelectorAll(".perk-check").forEach((c) => (c.checked = false));
+      document.querySelectorAll(".city-pill").forEach((p) => p.classList.toggle("active", p.dataset.city === "all"));
+      updatePriceLabel();
+      renderHotels();
+    });
+
+    document.getElementById("heroSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      renderHotels();
+      document.getElementById("hotels").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("modalClose").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") e.target.classList.remove("open");
+    });
+
+    document.getElementById("chatToggle").addEventListener("click", () => document.getElementById("chatWindow").classList.toggle("open"));
+    document.getElementById("chatClose").addEventListener("click", () => document.getElementById("chatWindow").classList.remove("open"));
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      appendChat("user", text.replace(/</g, "&lt;"));
+      input.value = "";
+      appendChat("bot", answerAssistant(text));
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        initCityControls();
+        updatePriceLabel();
+        renderHotels();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("resultsCount").textContent = "Error loading listings";
+        document.getElementById("hotelsContainer").innerHTML =
+          `<div class="hotel-card" style="grid-template-columns:1fr;"><p>Script error: ${err.message}</p></div>`;
+      }
+    });
+  </script>
+</body>
+</html>
